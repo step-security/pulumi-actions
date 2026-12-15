@@ -8,10 +8,6 @@ id = "GO-2026-5932"
 reason = "golang.org/x/crypto/openpgp is unmaintained, with no fixed version to upgrade to (introduced at 0, never fixed). It is pulled in only transitively by go-git's commit signing, and govulncheck confirms this program calls none of its symbols. Revisit if this stack ever signs commits or verifies OpenPGP data."
 
 [[IgnoredVulns]]
-id = "GO-2026-6865"
-reason = "github.com/klauspost/compress zstd panic on two-block frames. Transitive dependency of the Pulumi SDK; this test stack only creates a random string and never decompresses untrusted zstd data."
-
-[[IgnoredVulns]]
 id = "GO-2026-6860"
 reason = "golang.org/x/net/html quadratic text-node coalescing. Transitive dependency of the Pulumi SDK; this test stack never parses HTML."
 
@@ -22,10 +18,6 @@ reason = "golang.org/x/net/html raw-text rendering namespace check. Transitive d
 [[IgnoredVulns]]
 id = "GO-2026-6859"
 reason = "net/http HTTP/1 server crash via MaxBytesReader header race. This test stack is a short-lived Pulumi program, not an HTTP server, and never uses MaxBytesReader or MaxBytesHandler."
-
-[[IgnoredVulns]]
-id = "GHSA-q7gw-24fr-5p69"
-reason = "go.opentelemetry.io/otel/sdk and sdk/log AttributeValueLengthLimit bypass with U+FFFD runes. Transitive dependency of the Pulumi SDK's tracing; this test stack never configures an attribute value length limit and only creates a random string."
 
 [[IgnoredVulns]]
 id = "GHSA-2v4p-qf9q-27wj"
@@ -256,36 +248,8 @@ id = "GHSA-xrjj-mj9h-534m"
 reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
-id = "GO-2020-0015"
-reason = "golang.org/x/text: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2020-0017"
-reason = "github.com/dgrijalva/jwt-go: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2020-0019"
-reason = "github.com/gorilla/websocket: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2021-0053"
-reason = "github.com/gogo/protobuf: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2021-0113"
-reason = "golang.org/x/text: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2021-0227"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2021-0234"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2021-0238"
-reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2021-0239"
@@ -332,14 +296,6 @@ id = "GO-2021-0347"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2021-0356"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2022-0236"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2022-0273"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
@@ -352,10 +308,6 @@ id = "GO-2022-0289"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2022-0322"
-reason = "github.com/prometheus/client_golang: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2022-0433"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
@@ -366,10 +318,6 @@ reason = "Go standard library issue reported against the go 1.14 directive in go
 [[IgnoredVulns]]
 id = "GO-2022-0477"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2022-0493"
-reason = "golang.org/x/sys, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2022-0515"
@@ -424,18 +372,6 @@ id = "GO-2022-0537"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2022-0603"
-reason = "gopkg.in/yaml.v3: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2022-0968"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2022-0969"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2022-1037"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
@@ -448,20 +384,12 @@ id = "GO-2022-1039"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2022-1059"
-reason = "golang.org/x/text: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2022-1095"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
 id = "GO-2022-1143"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2022-1144"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2023-1568"
@@ -474,10 +402,6 @@ reason = "Go standard library issue reported against the go 1.14 directive in go
 [[IgnoredVulns]]
 id = "GO-2023-1570"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2023-1571"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2023-1621"
@@ -524,24 +448,12 @@ id = "GO-2023-1987"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2023-1988"
-reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2023-2041"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
 id = "GO-2023-2043"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2023-2102"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2023-2153"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2023-2185"
@@ -558,18 +470,6 @@ reason = "Go standard library issue reported against the go 1.14 directive in go
 [[IgnoredVulns]]
 id = "GO-2023-2382"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2023-2402"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2024-2456"
-reason = "gopkg.in/src-d/go-git.v4: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2024-2466"
-reason = "gopkg.in/src-d/go-git.v4: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2024-2598"
@@ -590,14 +490,6 @@ reason = "Go standard library issue reported against the go 1.14 directive in go
 [[IgnoredVulns]]
 id = "GO-2024-2610"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2024-2611"
-reason = "google.golang.org/protobuf: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2024-2687"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2024-2887"
@@ -628,24 +520,8 @@ id = "GO-2024-3107"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2024-3321"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2024-3333"
 reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-3367"
-reason = "gopkg.in/src-d/go-git.v4: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-3368"
-reason = "gopkg.in/src-d/go-git.v4: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-3372"
-reason = "github.com/golang/glog: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2025-3373"
@@ -660,24 +536,8 @@ id = "GO-2025-3447"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2025-3487"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-3488"
-reason = "golang.org/x/oauth2: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-3503"
-reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2025-3563"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2025-3595"
-reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2025-3750"
@@ -740,24 +600,12 @@ id = "GO-2025-4116"
 reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
-id = "GO-2025-4134"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2025-4135"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2025-4155"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
 id = "GO-2025-4175"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2025-4188"
-reason = "github.com/sirupsen/logrus: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-4337"
@@ -798,10 +646,6 @@ reason = "Go standard library issue reported against the go 1.14 directive in go
 [[IgnoredVulns]]
 id = "GO-2026-4603"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
-
-[[IgnoredVulns]]
-id = "GO-2026-4762"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-4864"
@@ -864,50 +708,6 @@ id = "GO-2026-4986"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2026-5005"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5006"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5013"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5014"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5015"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5016"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5017"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5018"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5019"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5020"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5021"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2026-5024"
 reason = "golang.org/x/sys: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
@@ -924,20 +724,12 @@ id = "GO-2026-5027"
 reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
-id = "GO-2026-5028"
-reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2026-5029"
 reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-5030"
 reason = "golang.org/x/net: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-5033"
-reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-5037"
@@ -972,10 +764,6 @@ id = "GO-2026-5972"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2026-6061"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2026-6088"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
@@ -1004,16 +792,8 @@ id = "GO-2026-6218"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
 
 [[IgnoredVulns]]
-id = "GO-2026-6278"
-reason = "github.com/gorilla/websocket: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
 id = "GO-2026-6303"
 reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-6348"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-6354"
@@ -1022,14 +802,6 @@ reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SD
 [[IgnoredVulns]]
 id = "GO-2026-6355"
 reason = "golang.org/x/crypto: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-6441"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
-
-[[IgnoredVulns]]
-id = "GO-2026-6443"
-reason = "google.golang.org/grpc: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
 
 [[IgnoredVulns]]
 id = "GO-2026-6599"
@@ -1090,3 +862,15 @@ reason = "golang.org/x/text: old transitive dependency of the pinned Pulumi SDK 
 [[IgnoredVulns]]
 id = "GO-2026-6809"
 reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
+
+[[IgnoredVulns]]
+id = "GO-2026-7049"
+reason = "Go standard library issue reported against the go 1.14 directive in go.mod. This test stack is a short-lived Pulumi program built by CI with the setup-go toolchain (not shipped with the action), and it only creates a random string."
+
+[[IgnoredVulns]]
+id = "GO-2026-7051"
+reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
+
+[[IgnoredVulns]]
+id = "GO-2026-7052"
+reason = "golang.org/x/net, stdlib: old transitive dependency of the pinned Pulumi SDK in go.sum. This test stack is only used by CI to exercise the action, is not shipped with it, and only creates a random string without handling untrusted input."
