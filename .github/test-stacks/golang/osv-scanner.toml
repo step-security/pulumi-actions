@@ -26,3 +26,23 @@ reason = "net/http HTTP/1 server crash via MaxBytesReader header race. This test
 [[IgnoredVulns]]
 id = "GHSA-q7gw-24fr-5p69"
 reason = "go.opentelemetry.io/otel/sdk and sdk/log AttributeValueLengthLimit bypass with U+FFFD runes. Transitive dependency of the Pulumi SDK's tracing; this test stack never configures an attribute value length limit and only creates a random string."
+
+[[IgnoredVulns]]
+id = "GO-2026-7037"
+reason = "Go stdlib / golang.org/x/net advisory. This test stack is a short-lived Pulumi program that only creates a random string; it is not a server and does not handle untrusted network input."
+
+[[IgnoredVulns]]
+id = "GO-2026-7039"
+reason = "Go stdlib / golang.org/x/net advisory. This test stack is a short-lived Pulumi program that only creates a random string; it is not a server and does not handle untrusted network input."
+
+[[IgnoredVulns]]
+id = "GO-2026-7049"
+reason = "Go stdlib / golang.org/x/net advisory. This test stack is a short-lived Pulumi program that only creates a random string; it is not a server and does not handle untrusted network input."
+
+[[IgnoredVulns]]
+id = "GO-2026-7051"
+reason = "Go stdlib / golang.org/x/net advisory. This test stack is a short-lived Pulumi program that only creates a random string; it is not a server and does not handle untrusted network input."
+
+[[IgnoredVulns]]
+id = "GO-2026-7052"
+reason = "Go stdlib / golang.org/x/net advisory. This test stack is a short-lived Pulumi program that only creates a random string; it is not a server and does not handle untrusted network input."
