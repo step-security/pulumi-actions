@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "pulumi/actions",
-    "synced_tag": "v7.0.0",
-    "synced_commit": "8e5e406f4007fca908480587cb9893c07090f58d",
+    "synced_tag": "v7.2.0",
+    "synced_commit": "0ce33695f880624d4f27bd6db25e680c7df4d551",
     "archived": false
   },
   "build": {

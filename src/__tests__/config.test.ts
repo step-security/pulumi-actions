@@ -45,6 +45,7 @@ describe('config.ts', () => {
 
     expect(c).toBeTruthy();
     expect(c).toMatchInlineSnapshot(`
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
      {
        "alwaysIncludeSummary": false,
        "cloudUrl": "file://~",
@@ -88,6 +89,51 @@ describe('config.ts', () => {
        "upsert": false,
        "workDir": "./",
      }
+=======
+      {
+        "alwaysIncludeSummary": false,
+        "cloudUrl": "file://~",
+        "command": "up",
+        "commentOnPr": false,
+        "commentOnPrNumber": undefined,
+        "commentOnSummary": false,
+        "configMap": undefined,
+        "editCommentOnPr": false,
+        "githubToken": "n/a",
+        "options": {
+          "color": undefined,
+          "continueOnError": false,
+          "debug": false,
+          "diff": false,
+          "exclude": [],
+          "excludeDependents": false,
+          "excludeProtected": false,
+          "expectNoChanges": false,
+          "logFlow": false,
+          "logToStdErr": false,
+          "logVerbosity": undefined,
+          "message": "",
+          "parallel": undefined,
+          "plan": "",
+          "policyPackConfigs": [],
+          "policyPacks": [],
+          "refresh": false,
+          "replace": [],
+          "runProgram": undefined,
+          "suppressOutputs": false,
+          "suppressProgress": false,
+          "target": [],
+          "targetDependents": false,
+          "userAgent": "pulumi/actions@v6",
+        },
+        "pulumiVersion": "^3",
+        "remove": false,
+        "secretsProvider": "",
+        "stackName": "dev",
+        "upsert": false,
+        "workDir": "./",
+      }
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
     `);
   });
   it('should not set runProgram if run-program is not provided', async () => {

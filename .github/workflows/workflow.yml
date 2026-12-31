@@ -27,9 +27,9 @@ jobs:
 
       - run: corepack enable
 
-      - run: yarn install
+      - run: npm ci
 
-      - run: yarn build
+      - run: npm run build
 
       - uses: step-security/paths-filter@v4
         id: changes

@@ -1,11 +1,16 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`get-version resolves version ranges: (jest-playback) 1de923de85 1`] = `
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
 TEXT/25 200
+=======
+TEXT/24 200
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
 accept-ranges: bytes
 access-control-allow-origin: *
 cache-control: max-age=300
 content-encoding: gzip
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
 content-length: 22758
 content-security-policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
 content-type: text/plain; charset=utf-8
@@ -355,6 +360,30 @@ x-xss-protection: 1; mode=block
     "checksums": "https://get.pulumi.com/releases/sdk/pulumi-3.248.0-checksums.txt"
   },
   {
+=======
+content-length: 21909
+content-security-policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+content-type: text/plain; charset=utf-8
+cross-origin-resource-policy: cross-origin
+date: Mon, 22 Jun 2026 07:06:22 GMT
+etag: W/"3c89a841f9e2e7bf3a4b3a6cb9545e16537367b765d3d38ef6b9065cb89a879c"
+expires: Mon, 22 Jun 2026 07:11:22 GMT
+source-age: 62
+strict-transport-security: max-age=31536000
+vary: Authorization,Accept-Encoding
+via: 1.1 varnish
+x-cache: HIT
+x-cache-hits: 0
+x-content-type-options: nosniff
+x-fastly-request-id: 66ba77627f10ccf5f308e057f3833c70dbfd7416
+x-frame-options: deny
+x-github-request-id: 358E:20A3A2:2C9EAEA:32933B9:6A38D80A
+x-served-by: cache-muc13922-MUC
+x-timer: S1782111983.954469,VS0,VE1
+x-xss-protection: 1; mode=block
+[
+  {
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
     "version": "v3.247.0",
     "date": "2026-06-18T11:54:23Z",
     "downloads": {
@@ -365,7 +394,12 @@ x-xss-protection: 1; mode=block
       "windows-x64": "https://get.pulumi.com/releases/sdk/pulumi-v3.247.0-windows-x64.zip",
       "windows-arm64": "https://get.pulumi.com/releases/sdk/pulumi-v3.247.0-windows-arm64.zip"
     },
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
     "checksums": "https://get.pulumi.com/releases/sdk/pulumi-3.247.0-checksums.txt"
+=======
+    "checksums": "https://get.pulumi.com/releases/sdk/pulumi-3.247.0-checksums.txt",
+    "latest": true
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
   },
   {
     "version": "v3.246.0",
@@ -8261,17 +8295,29 @@ x-xss-protection: 1; mode=block
 ]
 `;
 
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
 exports[`get-version resolves version ranges: ^3 1`] = `"v3.272.0"`;
+=======
+exports[`get-version resolves version ranges: ^3 1`] = `"v3.247.0"`;
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
 
 exports[`get-version resolves version ranges: 2.5.0 1`] = `"v2.5.0"`;
 
 exports[`get-version resolves version ranges: 2.17.1 1`] = `"v2.17.1"`;
 
+<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
 exports[`get-version resolves version ranges: 3.*.* 1`] = `"v3.272.0"`;
 
 exports[`get-version resolves version ranges: 3.0.* 1`] = `"v3.0.0"`;
 
 exports[`get-version resolves version ranges: latest 1`] = `"v3.272.0"`;
+=======
+exports[`get-version resolves version ranges: 3.*.* 1`] = `"v3.247.0"`;
+
+exports[`get-version resolves version ranges: 3.0.* 1`] = `"v3.0.0"`;
+
+exports[`get-version resolves version ranges: latest 1`] = `"v3.247.0"`;
+>>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
 
 exports[`get-version resolves version ranges: v1.*.* 1`] = `"v1.14.1"`;
 
