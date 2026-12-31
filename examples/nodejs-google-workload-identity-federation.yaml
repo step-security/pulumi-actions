@@ -30,7 +30,7 @@ jobs:
           service_account: ${{ secrets.SERVICE_ACCOUNT_EMAIL }}
 
       - name: Applying infrastructure 🚀
-        uses: pulumi/actions@v3
+        uses: step-security/pulumi-actions@v7
         with:
           command: up
           stack-name: dev
