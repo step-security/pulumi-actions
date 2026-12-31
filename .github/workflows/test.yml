@@ -24,10 +24,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.x
-      - run: corepack enable
-      - run: yarn install
-      - run: yarn build
-      - run: yarn test
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
   test-output: # make sure the action works on a clean machine without building
     runs-on: ubuntu-latest
     steps:
@@ -43,9 +42,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.x
-      - run: corepack enable
-      - run: yarn install
-      - run: yarn build
+      - run: npm ci
+      - run: npm run build
       - name: Install Pulumi CLI
         uses: ./
       - run: |
@@ -107,9 +105,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.x
-      - run: corepack enable
-      - run: yarn install
-      - run: yarn build
+      - run: npm ci
+      - run: npm run build
       - name: Install Pulumi CLI
         uses: ./
       - run: |
@@ -165,9 +162,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.x
-      - run: corepack enable
-      - run: yarn install
-      - run: yarn build
+      - run: npm ci
+      - run: npm run build
       # We use the last merged PR to guarantee we are not trying to access an artifact that has been deleted.
       # GitHub automatically deletes workflow artifacts after a retention period, so using a recent merged PR
       # ensures the PR build artifacts are still available for testing.

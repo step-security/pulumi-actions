@@ -113,3 +113,13 @@ reason = "tar is only pulled in by node-gyp and pacote (npm internals of @pulumi
 [[IgnoredVulns]]
 id = "GHSA-xm6h-2993-3ch9"
 reason = "tar is only pulled in by node-gyp and pacote (npm internals of @pulumi/pulumi); the action never extracts untrusted tarballs with it"
+
+# BEGIN abhedya (managed block: edits inside it are overwritten; add your own entries outside it)
+[[IgnoredVulns]]
+id = "GHSA-ph72-6qx5-m2gq"
+reason = "abhedya 2026-12-31: glob@13.0.7 glob is not among the 104 packages in the source map + verbatim copies of installed files of action.yml runs.main/pre/post"
+
+[[IgnoredVulns]]
+id = "GHSA-w4g8-mp59-hhc3"
+reason = "abhedya 2026-12-31: glob@13.0.7 glob is not among the 104 packages in the source map + verbatim copies of installed files of action.yml runs.main/pre/post"
+# END abhedya
