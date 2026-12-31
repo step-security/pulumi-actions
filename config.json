@@ -10,7 +10,7 @@
     "archived": false
   },
   "build": {
-    "package_manager": "yarn@4.15.0",
+    "package_manager": "npm",
     "node_version": "24",
     "script": "build"
   }

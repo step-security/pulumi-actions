@@ -23,11 +23,11 @@ on:
       script:
         description: "Command used to build and bundle the action"
         required: false
-        default: "yarn build"
+        default: "npm run build"
       package_manager:
         description: "Package manager to use"
         required: false
-        default: "yarn"
+        default: "npm"
 
   pull_request:
     types: [ opened, synchronize, labeled ]
@@ -48,5 +48,5 @@ jobs:
       base_branch: ${{ inputs.base_branch || 'main' }}
       mode: ${{ github.event_name == 'pull_request' && 'verify' || inputs.mode || 'cherry-pick' }}
       node_version: ${{ inputs.node_version || '24' }}
-      script: ${{ inputs.script || 'yarn build' }}
-      package_manager: ${{ inputs.package_manager || 'yarn' }}
+      script: ${{ inputs.script || 'npm run build' }}
+      package_manager: ${{ inputs.package_manager || 'npm' }}

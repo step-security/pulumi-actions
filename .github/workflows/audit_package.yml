@@ -14,15 +14,15 @@ on:
       script:
         description: "Command used to build and bundle the action"
         required: false
-        default: "yarn build"
+        default: "npm run build"
       package_manager:
         description: "Package manager to use"
         required: false
-        default: "yarn"
-      yarn_version:
-        description: "Yarn version to use"
+        default: "npm"
+      node_version:
+        description: "Node.js version to use"
         required: false
-        default: "4.15.0"
+        default: "24"
   schedule:
     - cron: "0 0 * * 1"
 
@@ -32,9 +32,9 @@ jobs:
     with:
       force: ${{ inputs.force || false }}
       base_branch: ${{ inputs.base_branch || 'main' }}
-      script: ${{ inputs.script || 'yarn build' }}
-      package_manager: ${{ inputs.package_manager || 'yarn' }}
-      yarn_version: ${{ inputs.yarn_version || '4.15.0' }}
+      script: ${{ inputs.script || 'npm run build' }}
+      package_manager: ${{ inputs.package_manager || 'npm' }}
+      node_version: ${{ inputs.node_version || '24' }}
 
 permissions:
   contents: write

@@ -12,7 +12,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "clean": "rimraf coverage build tmp dist",
-    "build": "yarn run clean && ncc build src/main.ts -e typescript -o dist --source-map && node scripts/replace-ts.js",
+    "build": "npm run clean && ncc build src/main.ts -e typescript -o dist --source-map && node scripts/replace-ts.js",
     "lint": "eslint . --ext .ts,.tsx",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --coverage src/**/*",
     "test:watch": "jest --watch"
@@ -63,16 +63,11 @@
   "overrides": {
     "@npmcli/run-script": "^11.0.0"
   },
-  "resolutions": {
-    "@npmcli/run-script": "^11.0.0"
-  },
-  "packageManager": "yarn@4.15.0",
   "homepage": "https://github.com/step-security/pulumi-actions#readme",
   "bugs": {
     "url": "https://github.com/step-security/pulumi-actions/issues"
   },
   "engines": {
-    "node": ">=24",
-    "yarn": ">=4"
+    "node": ">=24"
   }
 }
