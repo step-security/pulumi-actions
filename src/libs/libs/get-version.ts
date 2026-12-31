@@ -2,11 +2,7 @@ import * as core from "@actions/core";
 import { getOctokit } from '@actions/github';
 import type { RestEndpointMethodTypes } from '@octokit/plugin-rest-endpoint-methods';
 import * as rt from 'runtypes';
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-import { maxSatisfying } from 'semver';
-=======
 import { maxSatisfying, prerelease, valid } from 'semver';
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
 import { invariant } from 'ts-invariant';
 import { getPlatform } from '../pulumi-cli';
 
@@ -131,35 +127,20 @@ async function httpGet(url: string): Promise<Response> {
   return response;
 }
 
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-export async function getVersionObject(range: string): Promise<Version> {
-  if (range == 'dev') {
-    const result = await httpGet('https://www.pulumi.com/latest-dev-version');
-    const version = 'v' + (await result.text()).trim();
-    const date = new Date().toISOString();
-    const downloads = {
-=======
 function createDirectVersion(version: string): Version {
   return {
     version,
     date: new Date().toISOString(),
     downloads: {
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
       'linux-x64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-linux-x64.tar.gz`,
       'linux-arm64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-linux-arm64.tar.gz`,
       'darwin-x64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-darwin-x64.tar.gz`,
       'darwin-arm64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-darwin-arm64.tar.gz`,
       'windows-x64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-windows-x64.zip`,
       'windows-arm64': `https://get.pulumi.com/releases/sdk/pulumi-${version}-windows-arm64.zip`,
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-    };
-    // The checksum files are published without the `v` prefix the archives use
-    const checksums = `https://get.pulumi.com/releases/sdk/pulumi-${version.replace(/^v/, '')}-checksums.txt`;
-    const latest = false;
-    return { version, date, downloads, checksums, latest };
-=======
     },
-    checksums: `https://get.pulumi.com/releases/sdk/pulumi-${version}-checksums.txt`,
+    // The checksum files are published without the `v` prefix the archives use
+    checksums: `https://get.pulumi.com/releases/sdk/pulumi-${version.replace(/^v/, '')}-checksums.txt`,
     latest: false,
   };
 }
@@ -168,7 +149,6 @@ export async function getVersionObject(range: string): Promise<Version> {
   if (range == 'dev') {
     const result = await httpGet('https://www.pulumi.com/latest-dev-version');
     return createDirectVersion('v' + (await result.text()).trim());
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
   }
   if (range.toLowerCase().startsWith('pr#')) {
     const prNumber = range.substring(3);
@@ -182,14 +162,11 @@ export async function getVersionObject(range: string): Promise<Version> {
     return createPrVersion(range, artifactUrl);
   }
 
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-=======
   const pinned = valid(range);
   if (pinned !== null && prerelease(range) !== null) {
     return createDirectVersion('v' + pinned);
   }
 
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
   const versions = await fetchVersions();
   return resolveVersion(versions, range);
 }

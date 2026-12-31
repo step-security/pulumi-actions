@@ -1,9 +1,5 @@
 import * as playback from 'jest-playback';
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-import { fetchVersions, resolveVersion } from '../libs/get-version';
-=======
 import { fetchVersions, getVersionObject, resolveVersion } from '../libs/get-version';
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
 playback.setup();
 
 const ranges = [
@@ -24,8 +20,6 @@ describe('get-version', () => {
     for (const range of ranges) {
       expect(resolveVersion(versions, range).version).toMatchSnapshot(range);
     }
-<<<<<<< 9284d2d6b79b8a80a037031ca8eaff9a2649d217
-=======
   });
 
   it('resolves an explicit dev build directly from get.pulumi.com', async () => {
@@ -42,6 +36,5 @@ describe('get-version', () => {
   it('accepts a v-prefixed explicit dev build', async () => {
     const version = await getVersionObject('v3.279.0-alpha.xabc1234');
     expect(version.version).toBe('v3.279.0-alpha.xabc1234');
->>>>>>> 1314f21f80d0bcba9b3ba4eaaf672f74a42fcd34
   });
 });
